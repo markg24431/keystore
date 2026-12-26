@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KEYSPACE — ігрова периферія у Львові</title>
+<meta name="description" content="Механічні клавіатури, мишки, килимки та гарнітури. Швидке замовлення без реєстрації.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f4;--card:#fff;--ink:#14161f;--mut:#5b6072;--acc:#2f4bff;--esc:#ff5a2c;--line:#d8dbe4}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Manrope,system-ui,sans-serif}
+h1,h2,.logo{font-family:Unbounded,sans-serif;line-height:1.15}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--esc);outline-offset:2px}
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+header{position:sticky;top:0;z-index:5;background:rgba(238,240,244,.93);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;padding:12px 0}
+.logo{font-size:1.15rem;font-weight:800}
+.logo b{background:var(--esc);color:#fff;border-radius:6px;padding:2px 8px;margin-right:4px;box-shadow:0 3px 0 #b93612}
+nav{display:flex;gap:24px;font-weight:600}
+.btn{border:0;border-radius:10px;background:var(--acc);color:#fff;font-weight:800;padding:12px 20px;box-shadow:0 4px 0 #1b2ea8;display:inline-block}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1b2ea8}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding:56px 0}
+h1{font-size:clamp(1.9rem,4.6vw,3.4rem)}
+.hero p{color:var(--mut);font-size:1.15rem;margin:18px 0 28px;max-width:46ch}
+.tops{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.top{background:var(--ink);color:#fff;border-radius:20px;padding:18px}
+.top{display:flex;flex-direction:column;justify-content:space-between}
+.top svg{width:100%;height:150px}
+.top strong{display:block}
+h2{font-size:1.7rem;margin-bottom:20px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 16px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.field{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:11px 14px;min-width:0}
+#search{flex:1 1 240px}
+#count{color:var(--mut);margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 30px #14161f1a}
+.pic{background:var(--bg);border-radius:12px;padding:12px}
+.pic svg{width:100%;height:150px;display:block}
+.cat{color:var(--acc);font-weight:800;font-size:.85rem}
+.card h3{font-size:1.1rem;line-height:1.35}
+.spec{color:var(--mut)}
+.buy{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.price{font-weight:800;font-size:1.25rem}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;padding:64px 0}
+.info>div{background:var(--card);border-radius:18px;padding:24px}
+dialog{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(440px,100%);max-width:100%;border:0;padding:20px;background:var(--card);color:var(--ink);overflow-y:auto}
+dialog[open]{animation:in .25s ease}
+dialog::backdrop{background:#14161f99}
+@keyframes in{from{transform:translateX(100%)}}
+.head,.row,.total{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.row{border-bottom:1px solid var(--line);padding:12px 0;flex-wrap:wrap}
+.row>span:first-child{flex:1 1 100%;font-weight:600}
+.q{width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.link{border:0;background:none;color:#c22e07;font-weight:600}
+.total{font-size:1.25rem;font-weight:800;padding:18px 0}
+form{display:grid;gap:10px}
+form label{font-weight:600;display:grid;gap:4px}
+#done{background:#e3f7e8;border-radius:12px;padding:16px;margin-top:16px}
+#toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}
+#toast.on{opacity:1}
+footer{background:var(--ink);color:#fff;padding:28px 0}
+[hidden]{display:none!important}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:32px 0}nav{order:3;width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="logo" href="#"><b>KEY</b>SPACE</a>
+  <nav><a href="#catalog">Каталог</a><a href="#delivery">Доставка</a><a href="#contacts">Контакти</a></nav>
+  <button class="btn" id="openCart">Кошик (<span id="badge">0</span>)</button>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1>Ігрова периферія без націнок</h1>
+      <p>Клавіатури, мишки, килимки та гарнітури. Замовлення за хвилину, без реєстрації.</p>
+      <a class="btn" href="#catalog">Переглянути каталог</a>
+    </div>
+    <div class="tops" id="tops"></div>
+  </section>
+
+  <section id="catalog">
+    <h2>Каталог</h2>
+    <div class="tools" id="chips"></div>
+    <div class="tools">
+      <input class="field" id="search" type="search" placeholder="Пошук за назвою" aria-label="Пошук за назвою">
+      <select class="field" id="sort" aria-label="Сортування">
+        <option value="">Спочатку популярні</option><option value="asc">Від дешевших</option><option value="desc">Від дорожчих</option>
+      </select>
+    </div>
+    <p id="count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="info">
+    <div id="delivery"><h2>Доставка</h2><p>Новою Поштою по Україні. Оплата при отриманні або на картку після підтвердження.</p></div>
+    <div id="contacts"><h2>Контакти</h2><p>Львів. Telegram: @keyspace_demo<br>Щодня з 10:00 до 20:00</p></div>
+  </section>
+</main>
+<footer><div class="wrap">© 2026 KEYSPACE. Навчальний проєкт: товари та контакти вигадані.</div></footer>
+
+<dialog id="cart" aria-label="Кошик">
+  <div class="head"><h2>Кошик</h2><button class="q" id="closeCart" aria-label="Закрити">✕</button></div>
+  <div id="items"></div>
+  <div id="checkout">
+    <div class="total"><span>Разом</span><span id="sum"></span></div>
+    <form id="order">
+      <label>Ім’я<input class="field" name="name" required autocomplete="name"></label>
+      <label>Телефон або Telegram<input class="field" name="contact" required pattern="(\+?[0-9 \(\)\-]{10,18}|@[A-Za-z0-9_]{5,32})" title="+380… або @username"></label>
+      <label>Місто та відділення Нової Пошти<input class="field" name="post" required></label>
+      <button class="btn">Замовити</button>
+    </form>
+  </div>
+  <p id="done" role="status" hidden></p>
+</dialog>
+<div id="toast" role="status">Додано в кошик</div>
+
+<script>
+const CATS={kb:'Клавіатури',mouse:'Мишки',pad:'Килимки',head:'Гарнітури'};
+const PRODUCTS=[
+ [1,'kb','Nova 75','75% • Магнітні світчі',3890,'#2f4bff'],
+ [2,'mouse','Flick Air','58 г • Бездротова',1790,'#ff5a2c'],
+ [3,'head','Echo Pro','7.1 • Знімний мікрофон',2490,'#8a5cf6'],
+ [4,'pad','Control XL','900×400 мм • Прошиті краї',649,'#0f9d76'],
+ [5,'kb','Compact 60','60% • Лінійні світчі',2190,'#e0a100'],
+ [6,'mouse','Grip One','Ергономічна • 26000 DPI',1290,'#14161f'],
+ [7,'kb','Office TKL','TKL • Тихі світчі',2750,'#0f9d76'],
+ [8,'pad','Speed M','450×400 мм • Швидка тканина',399,'#ff5a2c'],
+ [9,'head','Lite Wave','Стерео • 240 г',1150,'#2f4bff'],
+ [10,'mouse','Mini Pro','49 г • 4000 Гц',2390,'#8a5cf6']
+].map(([id,cat,name,spec,price,color])=>({id,cat,name,spec,price,color}));
+
+const $=s=>document.querySelector(s);
+const money=n=>n.toLocaleString('uk-UA')+' грн';
+
+function art({cat,color}){
+  let g='';
+  if(cat==='kb'){
+    g=`<rect x="15" y="30" width="210" height="90" rx="12" fill="${color}"/>`;
+    for(let r=0;r<4;r++)for(let c=0;c<11;c++)g+=`<rect x="${24+c*17.5}" y="${39+r*19}" width="14" height="15" rx="3" fill="${!r&&!c?'#ffd166':'#fff'}"/>`;
+  }
+  if(cat==='mouse')g=`<rect x="80" y="12" width="80" height="126" rx="40" fill="${color}"/><path d="M120 14V65M82 65H158" stroke="#fff" stroke-width="2"/><rect x="115" y="28" width="10" height="24" rx="5" fill="#fff"/>`;
+  if(cat==='pad')g=`<rect x="20" y="30" width="200" height="94" rx="12" fill="${color}" stroke="#14161f" stroke-width="4" stroke-dasharray="6 3"/><text x="120" y="83" text-anchor="middle" fill="#fff" font-weight="800" letter-spacing="5">KEYSPACE</text>`;
+  if(cat==='head')g=`<path d="M65 90V72a55 55 0 01110 0v18" fill="none" stroke="${color}" stroke-width="12"/><rect x="48" y="76" width="34" height="58" rx="15" fill="${color}"/><rect x="158" y="76" width="34" height="58" rx="15" fill="${color}"/>`;
+  return `<svg viewBox="0 0 240 150" aria-hidden="true">${g}</svg>`;
+}
+
+const addBtn=p=>`<button class="btn" data-add="${p.id}" aria-label="Додати в кошик: ${p.name}">Додати в кошик</button>`;
+$('#tops').innerHTML=PRODUCTS.slice(0,2).map(p=>`<article class="top">${art(p)}<strong>${p.name}</strong><div class="buy"><span class="price">${money(p.price)}</span>${addBtn(p)}</div></article>`).join('');
+
+let category='all';
+$('#chips').innerHTML=Object.entries({all:'Усі',...CATS}).map(([k,v])=>`<button class="chip" data-cat="${k}" aria-pressed="${k==='all'}">${v}</button>`).join('');
+
+function renderGrid(){
+  const q=$('#search').value.trim().toLowerCase(),sort=$('#sort').value;
+  const list=PRODUCTS.filter(p=>(category==='all'||p.cat===category)&&p.name.toLowerCase().includes(q));
+  if(sort)list.sort((a,b)=>sort==='asc'?a.price-b.price:b.price-a.price);
+  $('#count').textContent=list.length?`Знайдено: ${list.length}`:'Нічого не знайдено. Змініть запит або категорію.';
+  $('#grid').innerHTML=list.map(p=>`<article class="card"><div class="pic">${art(p)}</div><span class="cat">${CATS[p.cat]}</span><h3>${p.name}</h3><p class="spec">${p.spec}</p><div class="buy"><span class="price">${money(p.price)}</span>${addBtn(p)}</div></article>`).join('');
+}
+
+let cart={};
+try{
+  const saved=JSON.parse(localStorage.getItem('keyspace-cart'))||{};
+  for(const p of PRODUCTS)if(Number.isInteger(saved[p.id])&&saved[p.id]>0)cart[p.id]=saved[p.id];
+}catch{}
+
+function renderCart(){
+  const lines=PRODUCTS.filter(p=>cart[p.id]);
+  $('#badge').textContent=lines.reduce((n,p)=>n+cart[p.id],0);
+  $('#sum').textContent=money(lines.reduce((n,p)=>n+p.price*cart[p.id],0));
+  $('#items').innerHTML=lines.map(p=>`<div class="row"><span>${p.name}</span><div><button class="q" data-id="${p.id}" data-step="-1" aria-label="Менше">−</button> <b>${cart[p.id]}</b> <button class="q" data-id="${p.id}" data-step="1" aria-label="Більше">+</button></div><span>${money(p.price*cart[p.id])}</span><button class="link" data-remove="${p.id}">Видалити</button></div>`).join('')||'<p>Кошик порожній. Додайте щось із каталогу.</p>';
+  $('#checkout').hidden=!lines.length;
+  try{localStorage.setItem('keyspace-cart',JSON.stringify(cart))}catch{}
+}
+
+let timer;
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+  const d=b.dataset;
+  if(d.cat){
+    category=d.cat;
+    document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
+    renderGrid();
+  }
+  if(d.add){
+    cart[d.add]=(cart[d.add]||0)+1;$('#done').hidden=true;renderCart();
+    $('#toast').classList.add('on');clearTimeout(timer);timer=setTimeout(()=>$('#toast').classList.remove('on'),1500);
+  }
+  if(d.step){cart[d.id]+=+d.step;if(cart[d.id]<1)delete cart[d.id];renderCart()}
+  if(d.remove){delete cart[d.remove];renderCart()}
+});
+$('#search').oninput=$('#sort').onchange=renderGrid;
+$('#openCart').onclick=()=>$('#cart').showModal();
+$('#closeCart').onclick=()=>$('#cart').close();
+$('#cart').onclick=e=>{if(e.target===e.currentTarget&&e.offsetX<0)e.currentTarget.close()};
+$('#order').onsubmit=e=>{
+  e.preventDefault();
+  const name=new FormData(e.target).get('name');
+  cart={};e.target.reset();renderCart();
+  $('#items').innerHTML='';
+  $('#done').textContent=`${name}, замовлення прийнято! Це демо, тому дані нікуди не надсилаються.`;
+  $('#done').hidden=false;
+};
+renderGrid();renderCart();
+</script>
+</body>
+</html>
